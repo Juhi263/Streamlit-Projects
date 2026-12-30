@@ -42,31 +42,31 @@ else:
         )
         st.plotly_chart(fig)
 
-        # Calculate moving averages
+        
         stock_data['MA50'] = stock_data['Close'].rolling(window=50).mean()
         stock_data['MA200'] = stock_data['Close'].rolling(window=200).mean()
 
-        # Create Buy/Sell signals
+        
         stock_data['Signal'] = 'Hold'
         stock_data.loc[stock_data['MA50'] > stock_data['MA200'], 'Signal'] = 'Buy'
         stock_data.loc[stock_data['MA50'] < stock_data['MA200'], 'Signal'] = 'Sell'
 
-        # Add moving averages to the plot
+        
         fig.add_scatter(x=stock_data.index, y=stock_data['MA50'], mode='lines', name='MA50')
         fig.add_scatter(x=stock_data.index, y=stock_data['MA200'], mode='lines', name='MA200')
 
-        # Show updated plot with MAs
+        
         st.plotly_chart(fig)
 
-        # Display Buy/Sell signals as a table (drop rows with NaN moving averages)
+        
         signals = stock_data[['Close', 'MA50', 'MA200', 'Signal']].dropna()
         st.subheader("Buy/Sell Signals based on MA50 and MA200 Crossover")
         st.dataframe(signals)
 
-        # Filter only buy signals
+    
         buy_signals = signals[signals['Signal'] == 'Buy']
 
-        # Filter only sell signals
+    
         sell_signals = signals[signals['Signal'] == 'Sell']
 
         st.subheader("Buy Signal Dates")
@@ -90,7 +90,7 @@ else:
             st.write(f"**Current Price:** ₹{current_price:.2f}")
             st.write(f"**Quantity:** {quantity}")
 
-            # Color the P&L value based on profit or loss
+            
             if unrealized_pnl > 0:
                 pnl_str = f"<span style='color: green;'>₹{unrealized_pnl:.2f} (Profit)</span>"
             elif unrealized_pnl < 0:
@@ -100,7 +100,7 @@ else:
 
             st.markdown(f"**Unrealized P&L:** {pnl_str}", unsafe_allow_html=True)
 
-            # Color ROI similarly
+            
             if roi > 0:
                 roi_str = f"<span style='color: green;'>{roi:.2f}%</span>"
             elif roi < 0:
